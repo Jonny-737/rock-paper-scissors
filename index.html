@@ -8,11 +8,12 @@
   <body>
     <script>
       function getComputerChoice() {
-        let x = Math.random();
-        if (x <= 0.3) {
-          return "Rock";
-        } else if (x > 0.3 && x <= 0.6) {
-          return "Paper";
+        let computerChoice = Math.random();
+
+        if (computerChoice <= 0.3) {
+          return "rock";
+        } else if (computerChoice <= 0.6) {
+          return "paper";
         } else {
           return "scissors";
         }
@@ -20,11 +21,65 @@
 
       function getHumanChoice() {
         let humanChoice = prompt("choose from rock paper or scissors");
-        return humanChoice;
+        return humanChoice.toLowerCase();
       }
 
-      console.log(getComputerChoice());
-      console.log(getHumanChoice());
+      function playGame() {
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound(humanChoice, computerChoice) {
+          if (humanChoice === "rock" && computerChoice === "paper") {
+            console.log("You lose");
+            computerScore++;
+          } else if (humanChoice === "rock" && computerChoice === "scissors") {
+            console.log("You win");
+            humanScore++;
+          } else if (humanChoice === "rock" && computerChoice === "rock") {
+            console.log("Draw");
+          } else if (humanChoice === "paper" && computerChoice === "rock") {
+            console.log("You win");
+            humanScore++;
+          } else if (humanChoice === "paper" && computerChoice === "scissors") {
+            console.log("You lose");
+            computerScore++;
+          } else if (humanChoice === "paper" && computerChoice === "paper") {
+            console.log("Draw");
+          } else if (humanChoice === "scissors" && computerChoice === "rock") {
+            console.log("You lose");
+            computerScore++;
+          } else if (humanChoice === "scissors" && computerChoice === "paper") {
+            console.log("You win");
+            humanScore++;
+          } else if (
+            humanChoice === "scissors" &&
+            computerChoice === "scissors"
+          ) {
+            console.log("Draw");
+          }
+
+          console.log(computerChoice);
+          console.log(humanChoice);
+          console.log("human score: " + humanScore);
+          console.log("computer score: " + computerScore);
+        }
+
+        for (let i = 1; i <= 5; i++) {
+          const humanSelection = getHumanChoice();
+          const computerSelection = getComputerChoice();
+          playRound(humanSelection, computerSelection);
+        }
+
+        if (humanScore > computerScore) {
+          console.log("You won the game. Congratulations!");
+        } else if (humanScore < computerScore) {
+          console.log("You lost. Better luck next time.");
+        } else {
+          console.log("Draw.");
+        }
+      }
+
+      playGame();
     </script>
   </body>
 </html>
